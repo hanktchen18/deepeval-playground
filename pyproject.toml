@@ -1,0 +1,10 @@
+[project]
+name = "deep-eval"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "deepeval>=4.0.7",
+    "google-genai>=2.10.0",
+]
