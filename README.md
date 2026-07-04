@@ -13,9 +13,6 @@ A hands-on playground for learning [DeepEval](https://github.com/confident-ai/de
 
 ## What I Learned
 
-- `evaluation_params` tells `GEval` which fields of an `LLMTestCase` (or which `TurnParams` of a conversation) the judge LLM is actually shown — it's not automatic
+- `evaluation_params` tells `GEval` which fields of an `LLMTestCase` (or which `TurnParams` of a conversation) the judge LLM is actually shown. It's not automatic
 - `threshold` is the pass/fail cutoff on the metric's 0–1 score, not a strictness setting on the judge itself
-- Swapping the judge model provider (OpenAI → Gemini) is a config-level change (`USE_GEMINI_MODEL`, `GEMINI_MODEL_NAME`) with no code changes needed in the test files
-- `uv run <command>` executes inside the project's own `.venv`, while the bare command resolves to whatever's on the global PATH — the two can silently diverge in installed packages
-- Gemini's free tier enforces a **daily** per-model request quota (not just per-minute rate limits), which shows up as a `429 RESOURCE_EXHAUSTED` error distinct from an exhausted-quota-only model
 - The `Golden` → `EvaluationDataset` → `LLMTestCase` pattern separates ground-truth data from generation, so re-evaluating after a prompt/model change just means re-running the inference step
